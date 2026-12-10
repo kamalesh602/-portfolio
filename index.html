@@ -121,9 +121,9 @@
     <div class="eyebrow">Electronics & Communication Engineering</div>
     <h1>Building ideas<br>into <span class="outline">reality.</span></h1>
     <p>I'm <strong>Kamalesh G</strong> — an ECE student exploring the intersection of VLSI, Embedded Systems and intelligent technology. I enjoy turning engineering concepts into practical projects.</p>
-    <div class="hero-actions"><a class="btn primary" href="#projects">EXPLORE MY WORK ↘</a><a class="btn" href="Kamalesh_Resume.pdf" download>DOWNLOAD RESUME ↓</a><a class="btn" href="https://www.linkedin.com/in/kamalesh-g-b4028b3a8/" target="_blank" rel="noreferrer">LINKEDIN ↗</a><a class="btn" href="https://github.com/kamalesh602" target="_blank" rel="noreferrer">GITHUB ↗</a><a class="btn" href="#contact">CONTACT ME ↗</a></div>
+    <div class="hero-actions"><a class="btn primary" href="#projects">EXPLORE MY WORK ↘</a><a class="btn" id="downloadResume" href="/-portfolio/Kamalesh_Resume.pdf?v=4" download="Kamalesh_G_Resume.pdf">DOWNLOAD RESUME ↓</a><a class="btn" href="https://www.linkedin.com/in/kamalesh-g-b4028b3a8/" target="_blank" rel="noreferrer">LINKEDIN ↗</a><a class="btn" href="https://github.com/kamalesh602" target="_blank" rel="noreferrer">GITHUB ↗</a><a class="btn" href="#contact">CONTACT ME ↗</a></div>
     <div class="availability"><span class="dot"></span> OPEN TO LEARNING & INTERNSHIP OPPORTUNITIES</div>
-  </div><div class="portrait-card reveal" aria-label="Profile photo"><img class="profile-photo" src="kamalesh-professional.jpg" alt="Professional portrait of Kamalesh G"><div class="portrait-note"><span>ECE / 2024—2028</span><span>ERODE, INDIA</span></div></div></div>
+  </div><div class="portrait-card" aria-label="Profile photo"><img class="profile-photo" src="/-portfolio/kamalesh-professional.jpg?v=4" alt="Professional portrait of Kamalesh G" loading="eager" decoding="async" fetchpriority="high"><div class="portrait-note"><span>ECE / 2024—2028</span><span>ERODE, INDIA</span></div></div></div>
 
   <section id="about"><div class="wrap"><div class="section-head reveal"><div><div class="index">01 / ABOUT</div><h2>Curious by nature.<br>Engineer by choice.</h2></div><p>A little about my academic path, interests and the direction I'm working towards.</p></div>
     <div class="about-grid"><div class="about-copy reveal">I'm pursuing <strong>Electronics and Communication Engineering</strong> at VSB Engineering College (2024–2028). My main career interests are <strong>VLSI Design</strong> and <strong>Embedded Systems</strong>. I like learning by building — from microcontroller-based systems to AI-assisted engineering applications — and I'm continuously strengthening my fundamentals in electronics and programming.</div>
@@ -151,8 +151,8 @@
     </div></div></section>
     <section id="gallery"><div class="wrap"><div class="section-head reveal"><div><div class="index">04 / PROJECT GALLERY</div><h2>Prototypes in focus.</h2></div><p>Actual project imagery where available. Prototype photos will be added as each build is documented.</p></div>
     <div class="gallery-grid">
-      <article class="gallery-card reveal"><img class="gallery-image" src="images/ai-smart-glasses.webp" alt="AI smart glasses prototype with a front-facing sensor module connected to an ESP32 development board on a breadboard"><div class="gallery-content"><div class="gallery-kicker">ASSISTIVE TECHNOLOGY / PROTOTYPE PHOTO</div><h3>AI Smart Glasses</h3><p>Prototype view showing the glasses-mounted sensor module, jumper-wire connections and ESP32 development board. The project concept focuses on real-time drop-off detection and multilingual voice guidance.</p></div></article>
-      <article class="gallery-card reveal"><div class="gallery-placeholder" role="img" aria-label="SAFE-MOTION prototype photo coming soon"><div class="placeholder-copy"><div class="placeholder-symbol">S-M</div><strong>PROTOTYPE PHOTO COMING SOON</strong><span>SAFE-MOTION · ESP32 + MPU6050</span></div></div><div class="gallery-content"><div class="gallery-kicker">IOT / ELDERLY SAFETY</div><h3>SAFE-MOTION</h3><p>No prototype photo has been shared yet. The gallery will show the actual ESP32 and MPU6050 build once its photo is available.</p></div></article>
+      <article class="gallery-card"><img class="gallery-image" src="/-portfolio/images/ai-smart-glasses.webp?v=4" alt="AI smart glasses prototype with an ESP32 development board and sensor module" loading="eager" decoding="async"><div class="gallery-content"><div class="gallery-kicker">ASSISTIVE TECHNOLOGY / PROTOTYPE PHOTO</div><h3>AI Smart Glasses</h3><p>Prototype view showing the glasses-mounted sensor module, jumper-wire connections and ESP32 development board. The project concept focuses on real-time drop-off detection and multilingual voice guidance.</p></div></article>
+      <article class="gallery-card"><div class="gallery-placeholder" role="img" aria-label="SAFE-MOTION prototype photo coming soon"><div class="placeholder-copy"><div class="placeholder-symbol">S-M</div><strong>PROTOTYPE PHOTO COMING SOON</strong><span>SAFE-MOTION · ESP32 + MPU6050</span></div></div><div class="gallery-content"><div class="gallery-kicker">IOT / ELDERLY SAFETY</div><h3>SAFE-MOTION</h3><p>No prototype photo has been shared yet. The gallery will show the actual ESP32 and MPU6050 build once its photo is available.</p></div></article>
     </div></div></section>
   <section id="github"><div class="wrap"><div class="section-head reveal"><div><div class="index">05 / GITHUB PROFILE</div><h2>Code, projects &amp; practice.</h2></div><p>A snapshot of my public GitHub work, with links to selected repositories and project archives.</p></div>
     <div class="github-snapshot">
@@ -236,6 +236,28 @@ let initialTheme='dark';
 try{const savedTheme=localStorage.getItem(themeStorageKey);if(savedTheme==='light'||savedTheme==='dark')initialTheme=savedTheme}catch(error){}
 setTheme(initialTheme);
 themeToggle.addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+const resumeButton=document.getElementById('downloadResume');
+if(resumeButton){
+  resumeButton.addEventListener('click',async event=>{
+    event.preventDefault();
+    try{
+      const response=await fetch(resumeButton.href,{cache:'no-store'});
+      if(!response.ok) throw new Error('Resume download unavailable');
+      const pdfBlob=await response.blob();
+      if(pdfBlob.type && !pdfBlob.type.includes('pdf')) throw new Error('Invalid resume file');
+      const blobUrl=URL.createObjectURL(pdfBlob);
+      const link=document.createElement('a');
+      link.href=blobUrl;
+      link.download='Kamalesh_G_Resume.pdf';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(()=>URL.revokeObjectURL(blobUrl),2000);
+    }catch(error){
+      window.location.href='https://github.com/kamalesh602/-portfolio/raw/refs/heads/main/Kamalesh_Resume.pdf';
+    }
+  });
+}
 const menu=document.getElementById('menu'),nav=document.getElementById('navlinks');
 menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'✕':'☰';});
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰';}));
