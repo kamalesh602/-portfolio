@@ -10,16 +10,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root{--bg:#090b12;--panel:#111520;--panel2:#151b29;--text:#f3f5fb;--muted:#9aa4b8;--line:rgba(255,255,255,.1);--accent:#b7ff5a;--accent2:#8ee7ff;--shadow:0 22px 70px rgba(0,0,0,.28)}
+    :root{--bg:#090b12;--panel:#111520;--panel2:#151b29;--text:#f3f5fb;--muted:#9aa4b8;--line:rgba(255,255,255,.1);--accent:#b7ff5a;--shadow:0 22px 70px rgba(0,0,0,.28)}
     *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:radial-gradient(ellipse at 75% 0%,rgba(94,130,255,.13),transparent 35%),var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;line-height:1.65}
-    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 42px));margin:auto}.mono,.eyebrow,.tag,.nav a,.btn{font-family:"DM Mono",monospace}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 42px));margin:auto}.eyebrow,.tag,.nav a,.btn{font-family:"DM Mono",monospace}
     header{position:sticky;top:0;z-index:20;background:rgba(9,11,18,.78);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
     .nav{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:800;letter-spacing:-.06em;font-size:21px}.brand span{color:var(--accent)}.navlinks{display:flex;align-items:center;gap:27px}.nav a{font-size:12px;color:var(--muted);transition:.2s}.nav a:hover,.nav a.active{color:var(--accent)}.nav .contact-link{border:1px solid var(--accent);color:var(--accent);padding:10px 15px;border-radius:5px}
     .menu{display:none;background:none;border:1px solid var(--line);color:var(--text);padding:8px 11px;border-radius:5px;font-size:19px}
     .hero{padding:105px 0 92px;display:grid;grid-template-columns:1.35fr .65fr;gap:70px;align-items:center;min-height:650px}.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);display:flex;gap:10px;align-items:center}.eyebrow:before{content:"";width:27px;height:1px;background:var(--accent)}
     h1{font-size:clamp(48px,7vw,82px);line-height:1.04;letter-spacing:-.075em;margin:23px 0 22px;font-weight:800}h1 .outline{color:transparent;-webkit-text-stroke:1px rgba(243,245,251,.75)}.hero p{color:var(--muted);max-width:620px;font-size:16px}.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:32px}
     .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 18px;border-radius:5px;font-size:12px;letter-spacing:.02em;border:1px solid var(--line);transition:.2s}.btn.primary{background:var(--accent);color:#10150b;border-color:var(--accent);font-weight:600}.btn:hover{transform:translateY(-3px);border-color:var(--accent)}
-    .portrait-card{position:relative;min-height:390px;border:1px solid var(--line);border-radius:9px;background:linear-gradient(145deg,#1d2b3c,#10141e 65%);overflow:hidden;box-shadow:var(--shadow);display:grid;place-items:center}.portrait-card:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 58%,rgba(9,11,18,.78));z-index:1}.portrait-card:after{display:none}.profile-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 24%;}.portrait-note{position:absolute;bottom:20px;left:20px;right:20px;display:flex;justify-content:space-between;color:#c4ccda;font:10px "DM Mono",monospace;z-index:2}
+    .portrait-card{position:relative;min-height:390px;border:1px solid var(--line);border-radius:9px;background:linear-gradient(145deg,#1d2b3c,#10141e 65%);overflow:hidden;box-shadow:var(--shadow);display:grid;place-items:center}.portrait-card:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 58%,rgba(9,11,18,.78));z-index:1}.profile-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 24%}.portrait-note{position:absolute;bottom:20px;left:20px;right:20px;display:flex;justify-content:space-between;color:#c4ccda;font:10px "DM Mono",monospace;z-index:2}
     .availability{display:inline-flex;align-items:center;gap:8px;margin-top:25px;color:#c4ccda;font:11px "DM Mono",monospace}.dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
     section{padding:88px 0;border-top:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;gap:25px;align-items:end;margin-bottom:38px}.section-head h2{font-size:clamp(31px,4vw,47px);line-height:1.1;letter-spacing:-.06em;margin:10px 0 0}.section-head p{color:var(--muted);max-width:400px;margin:0;font-size:13px}.index{color:var(--accent);font:11px "DM Mono",monospace}
     .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px}.about-copy{font-size:17px;color:#d3d8e3}.about-copy strong{color:var(--accent);font-weight:600}.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fact{background:var(--panel);border:1px solid var(--line);padding:20px;border-radius:6px}.fact small{display:block;color:var(--muted);font:10px "DM Mono",monospace;text-transform:uppercase;letter-spacing:.1em}.fact b{display:block;margin-top:8px;font-size:15px}
@@ -29,97 +29,57 @@
     .contact-box{background:linear-gradient(120deg,rgba(183,255,90,.1),rgba(142,231,255,.06));border:1px solid rgba(183,255,90,.25);border-radius:8px;padding:42px;display:flex;justify-content:space-between;gap:30px;align-items:center}.contact-box h2{font-size:clamp(30px,4vw,48px);line-height:1.08;letter-spacing:-.06em;margin:12px 0}.contact-box p{color:var(--muted);max-width:520px;font-size:13px}
     footer{padding:25px 0;color:var(--muted);font:10px "DM Mono",monospace}.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.socials{display:flex;gap:17px}.socials a:hover{color:var(--accent)}
     .reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}.reveal.visible{opacity:1;transform:none}
-    @media(max-width:800px){.hero{grid-template-columns:1fr;gap:38px;padding:75px 0}.portrait-card{min-height:270px}.initials{font-size:80px}.about-grid{grid-template-columns:1fr;gap:25px}.skills-grid{grid-template-columns:1fr 1fr}.navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:#0d111b;padding:20px 22px 25px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.menu{display:block}.section-head{align-items:start;flex-direction:column}.contact-box{align-items:flex-start;flex-direction:column}}
+    @media(max-width:800px){.hero{grid-template-columns:1fr;gap:38px;padding:75px 0}.portrait-card{min-height:270px}.about-grid{grid-template-columns:1fr;gap:25px}.skills-grid{grid-template-columns:1fr 1fr}.navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:#0d111b;padding:20px 22px 25px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.menu{display:block}.section-head{align-items:start;flex-direction:column}.contact-box{align-items:flex-start;flex-direction:column}}
     @media(max-width:540px){.wrap{width:min(100% - 30px,1120px)}.hero{min-height:auto;padding:65px 0}.skills-grid,.project-grid{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}.fact{padding:15px}.contact-box{padding:27px}section{padding:68px 0}h1{font-size:51px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{transition:none!important}}
   </style>
 </head>
 <body>
-<header>
-  <div class="wrap nav">
-    <a class="brand" href="#home">K<span>.</span>G</a>
-    <nav class="navlinks" id="navlinks">
-      <a href="#about">ABOUT</a><a href="#skills">SKILLS</a><a href="#projects">PROJECTS</a><a href="#journey">JOURNEY</a><a class="contact-link" href="#contact">LET'S TALK ↗</a>
-    </nav>
-    <button class="menu" id="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-  </div>
-</header>
+<header><div class="wrap nav">
+  <a class="brand" href="#home">K<span>.</span>G</a>
+  <nav class="navlinks" id="navlinks"><a href="#about">ABOUT</a><a href="#skills">SKILLS</a><a href="#projects">PROJECTS</a><a href="#journey">JOURNEY</a><a class="contact-link" href="#contact">LET'S TALK ↗</a></nav>
+  <button class="menu" id="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+</div></header>
 <main>
-  <div class="wrap hero" id="home">
-    <div class="reveal">
-      <div class="eyebrow">Electronics & Communication Engineering</div>
-      <h1>Building ideas<br>into <span class="outline">reality.</span></h1>
-      <p>I'm <strong>Kamalesh G</strong> — an ECE student exploring the intersection of VLSI, Embedded Systems and intelligent technology. I enjoy turning engineering concepts into practical projects.</p>
-      <div class="hero-actions">
-        <a class="btn primary" href="#projects">EXPLORE MY WORK ↘</a>
-        <a class="btn" href="#contact">CONTACT ME ↗</a>
-      </div>
-      <div class="availability"><span class="dot"></span> OPEN TO LEARNING & INTERNSHIP OPPORTUNITIES</div>
-    </div>
-    <div class="portrait-card reveal" aria-label="Profile image placeholder">
-      <img class="profile-photo" src="assets/kamalesh-professional.jpg" alt="Professional portrait of Kamalesh G" />
-      <div class="portrait-note"><span>ECE / 2024—2028</span><span>SALEM, INDIA</span></div>
-    </div>
-  </div>
+  <div class="wrap hero" id="home"><div class="reveal">
+    <div class="eyebrow">Electronics & Communication Engineering</div>
+    <h1>Building ideas<br>into <span class="outline">reality.</span></h1>
+    <p>I'm <strong>Kamalesh G</strong> — an ECE student exploring the intersection of VLSI, Embedded Systems and intelligent technology. I enjoy turning engineering concepts into practical projects.</p>
+    <div class="hero-actions"><a class="btn primary" href="#projects">EXPLORE MY WORK ↘</a><a class="btn" href="#contact">CONTACT ME ↗</a></div>
+    <div class="availability"><span class="dot"></span> OPEN TO LEARNING & INTERNSHIP OPPORTUNITIES</div>
+  </div><div class="portrait-card reveal" aria-label="Profile photo"><img class="profile-photo" src="assets/kamalesh-professional.jpg" alt="Professional portrait of Kamalesh G"><div class="portrait-note"><span>ECE / 2024—2028</span><span>SALEM, INDIA</span></div></div></div>
 
-  <section id="about"><div class="wrap">
-    <div class="section-head reveal"><div><div class="index">01 / ABOUT</div><h2>Curious by nature.<br>Engineer by choice.</h2></div><p>A little about my academic path, interests and the direction I'm working towards.</p></div>
-    <div class="about-grid">
-      <div class="about-copy reveal">I'm pursuing <strong>Electronics and Communication Engineering</strong> at VSB Engineering College (2024–2028). My main career interests are <strong>VLSI Design</strong> and <strong>Embedded Systems</strong>. I like learning by building — from microcontroller-based systems to AI-assisted engineering applications — and I'm continuously strengthening my fundamentals in electronics and programming.</div>
-      <div class="facts reveal">
-        <div class="fact"><small>Education</small><b>B.E. — ECE</b></div>
-        <div class="fact"><small>College</small><b>VSB Engineering College</b></div>
-        <div class="fact"><small>Batch</small><b>2024 – 2028</b></div>
-        <div class="fact"><small>Focus areas</small><b>VLSI · Embedded</b></div>
-      </div>
-    </div>
+  <section id="about"><div class="wrap"><div class="section-head reveal"><div><div class="index">01 / ABOUT</div><h2>Curious by nature.<br>Engineer by choice.</h2></div><p>A little about my academic path, interests and the direction I'm working towards.</p></div>
+    <div class="about-grid"><div class="about-copy reveal">I'm pursuing <strong>Electronics and Communication Engineering</strong> at VSB Engineering College (2024–2028). My main career interests are <strong>VLSI Design</strong> and <strong>Embedded Systems</strong>. I like learning by building — from microcontroller-based systems to AI-assisted engineering applications — and I'm continuously strengthening my fundamentals in electronics and programming.</div>
+    <div class="facts reveal"><div class="fact"><small>Education</small><b>B.E. — ECE</b></div><div class="fact"><small>College</small><b>VSB Engineering College</b></div><div class="fact"><small>Batch</small><b>2024 – 2028</b></div><div class="fact"><small>Focus areas</small><b>VLSI · Embedded</b></div></div></div>
   </div></section>
-
-  <section id="skills"><div class="wrap">
-    <div class="section-head reveal"><div><div class="index">02 / TOOLKIT</div><h2>Skills & interests.</h2></div><p>Core areas and tools I'm learning and applying through coursework and projects.</p></div>
+  <section id="skills"><div class="wrap"><div class="section-head reveal"><div><div class="index">02 / TOOLKIT</div><h2>Skills & interests.</h2></div><p>Core areas and tools I'm learning and applying through coursework and projects.</p></div>
     <div class="skills-grid">
       <div class="skill-box reveal"><h3>Electronics & Core</h3><div class="chips"><span class="tag">Digital Electronics</span><span class="tag">Analog Circuits</span><span class="tag">Microcontrollers</span><span class="tag">DSP</span><span class="tag">Communication Systems</span></div></div>
       <div class="skill-box reveal"><h3>VLSI & Embedded</h3><div class="chips"><span class="tag">CMOS Basics</span><span class="tag">8051</span><span class="tag">ARM Architecture</span><span class="tag">ESP32</span><span class="tag">IoT</span></div></div>
       <div class="skill-box reveal"><h3>Programming & Web</h3><div class="chips"><span class="tag">C</span><span class="tag">Java</span><span class="tag">Python</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">React (learning)</span></div></div>
-    </div>
-  </div></section>
-
-  <section id="projects"><div class="wrap">
-    <div class="section-head reveal"><div><div class="index">03 / SELECTED WORK</div><h2>Projects with purpose.</h2></div><p>Engineering concepts translated into prototypes, systems and useful applications.</p></div>
+    </div></div></section>
+  <section id="projects"><div class="wrap"><div class="section-head reveal"><div><div class="index">03 / SELECTED WORK</div><h2>Projects with purpose.</h2></div><p>Engineering concepts translated into prototypes, systems and useful applications.</p></div>
     <div class="project-grid">
       <article class="project reveal"><div class="project-top"><span>01 / IOT + SAFETY</span><span>FEATURED</span></div><h3>SAFE-MOTION</h3><p>Smart elderly fall detection and family alert concept using ESP32 and MPU6050. Detects fall-like movement and triggers local alerts with a web-based monitoring direction.</p><div class="chips"><span class="tag">ESP32</span><span class="tag">MPU6050</span><span class="tag">IoT</span></div></article>
       <article class="project reveal"><div class="project-top"><span>02 / ASSISTIVE TECH</span><span>IN DEVELOPMENT</span></div><h3>AI Smart Glasses</h3><p>Assistive smart-glasses concept for visually impaired users, combining real-time drop-off detection with multilingual voice guidance. Camera input planned through a webcam.</p><div class="chips"><span class="tag">Computer Vision</span><span class="tag">AI</span><span class="tag">Voice Guidance</span></div></article>
       <article class="project reveal"><div class="project-top"><span>03 / OCEAN + AI</span><span>SIH CONCEPT</span></div><h3>OceanEmbed</h3><p>Satellite-embedding-based deep learning framework concept for reconstructing subsurface ocean temperature from surface satellite observations.</p><div class="chips"><span class="tag">Deep Learning</span><span class="tag">Satellite Data</span><span class="tag">Ocean Science</span></div></article>
       <article class="project reveal"><div class="project-top"><span>04 / WEB APPLICATION</span><span>APPLICATION</span></div><h3>AI Proposal Evaluation</h3><p>Web application concept to assist the evaluation of R&D proposals with AI-generated insights, risk indicators, reviewer comments and report export.</p><div class="chips"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Gemini API</span><span class="tag">MongoDB</span></div></article>
-    </div>
+    </div></div></section>
+  <section id="journey"><div class="wrap"><div class="section-head reveal"><div><div class="index">04 / JOURNEY</div><h2>Learning in progress.</h2></div><p>Education, technical exploration and professional development.</p></div>
+    <div class="timeline reveal"><div class="timeline-item"><div class="date">2024 — 2028</div><h3>B.E. Electronics and Communication Engineering</h3><p>VSB Engineering College · Building foundations in electronics, communication, signal processing and embedded systems.</p></div><div class="timeline-item"><div class="date">ONGOING</div><h3>VLSI & Embedded Systems Preparation</h3><p>Focused learning in digital electronics, CMOS fundamentals, microcontrollers, C/Java programming and core-company placement preparation.</p></div><div class="timeline-item"><div class="date">ONGOING</div><h3>Courses, Certifications & Hackathons</h3><p>Continuously exploring industry learning programs, technical challenges and project-based opportunities.</p></div></div>
   </div></section>
-
-  <section id="journey"><div class="wrap">
-    <div class="section-head reveal"><div><div class="index">04 / JOURNEY</div><h2>Learning in progress.</h2></div><p>Education, technical exploration and professional development.</p></div>
-    <div class="timeline reveal">
-      <div class="timeline-item"><div class="date">2024 — 2028</div><h3>B.E. Electronics and Communication Engineering</h3><p>VSB Engineering College · Building foundations in electronics, communication, signal processing and embedded systems.</p></div>
-      <div class="timeline-item"><div class="date">ONGOING</div><h3>VLSI & Embedded Systems Preparation</h3><p>Focused learning in digital electronics, CMOS fundamentals, microcontrollers, C/Java programming and core-company placement preparation.</p></div>
-      <div class="timeline-item"><div class="date">ONGOING</div><h3>Courses, Certifications & Hackathons</h3><p>Continuously exploring industry learning programs, technical challenges and project-based opportunities.</p></div>
-    </div>
-  </div></section>
-
-  <section id="contact"><div class="wrap">
-    <div class="contact-box reveal">
-      <div><div class="index">05 / CONTACT</div><h2>Have an idea?<br>Let's build it.</h2><p>I'm open to connecting with fellow learners, project collaborators and internship opportunities in electronics, VLSI and embedded systems.</p></div>
-      <div class="hero-actions"><a class="btn primary" href="mailto:kamalesherd2007@gmail.com">EMAIL ME ↗</a><a class="btn" href="https://www.linkedin.com/in/kamalesh-g-b4028b3a8/" target="_blank" rel="noreferrer">LINKEDIN ↗</a></div>
-    </div>
-  </div></section>
+  <section id="contact"><div class="wrap"><div class="contact-box reveal"><div><div class="index">05 / CONTACT</div><h2>Have an idea?<br>Let's build it.</h2><p>I'm open to connecting with fellow learners, project collaborators and internship opportunities in electronics, VLSI and embedded systems.</p></div><div class="hero-actions"><a class="btn primary" href="mailto:kamalesherd2007@gmail.com">EMAIL ME ↗</a><a class="btn" href="https://www.linkedin.com/in/kamalesh-g-b4028b3a8/" target="_blank" rel="noreferrer">LINKEDIN ↗</a></div></div></div></section>
 </main>
-<footer><div class="wrap footer-inner"><span>© <span id="year"></span> KAMALESH G. BUILT WITH CURIOSITY.</span><div class="socials"><a href="#home">BACK TO TOP ↑</a><a href="https://github.com/" target="_blank" rel="noreferrer">GITHUB ↗</a></div></div></footer>
+<footer><div class="wrap footer-inner"><span>© <span id="year"></span> KAMALESH G. BUILT WITH CURIOSITY.</span><div class="socials"><a href="#home">BACK TO TOP ↑</a><a href="https://github.com/kamalesh602" target="_blank" rel="noreferrer">GITHUB ↗</a></div></div></footer>
 <script>
-  const menu=document.getElementById('menu'), nav=document.getElementById('navlinks');
-  menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'✕':'☰';});
-  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰';}));
-  document.getElementById('year').textContent=new Date().getFullYear();
-  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.12});
-  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
-  const sections=[...document.querySelectorAll('main section')], links=[...document.querySelectorAll('.navlinks a')];
-  window.addEventListener('scroll',()=>{let current='';sections.forEach(s=>{if(window.scrollY>=s.offsetTop-150)current=s.id;});links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+current));},{passive:true});
+const menu=document.getElementById('menu'),nav=document.getElementById('navlinks');
+menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'✕':'☰';});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰';}));
+document.getElementById('year').textContent=new Date().getFullYear();
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+const sections=[...document.querySelectorAll('main section')],links=[...document.querySelectorAll('.navlinks a')];
+window.addEventListener('scroll',()=>{let current='';sections.forEach(s=>{if(window.scrollY>=s.offsetTop-150)current=s.id;});links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+current));},{passive:true});
 </script>
-</body>
-</html>
+</body></html>
